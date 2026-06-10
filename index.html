@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Feliz Cumpleaños Mi Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9a8d4 0%, #fbc2eb 50%, #a1c4fd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 60px 80px 80px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 30px 25px 50px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* Corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            animation: floatHeart linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Foto y título */
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .photo-frame {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            padding: 5px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        /* Si no tienes foto, se ve un placeholder */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #ffe0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            background: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,105,180,0.7);}
+            70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(255,105,180,0);}
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,105,180,0);}
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #fff;
+            text-shadow: 2px 2px 8px #c94f7c;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        .sub {
+            font-size: 1.2rem;
+            background: rgba(255,255,240,0.6);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+            color: #b13e6b;
+        }
+
+        /* Mensaje bonito */
+        .message-card {
+            background: rgba(255, 250, 240, 0.85);
+            border-radius: 48px;
+            padding: 28px 20px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .message-card:hover {
+            transform: scale(1.01);
+        }
+
+        .message-card p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #5e2a3e;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            color: #d45a7a;
+            margin-top: 15px;
+        }
+
+        /* Galería de recuerdos (opcional) */
+        .gallery {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .gallery-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: #fff0f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+
+        /* Botón de sorpresa */
+        .btn-sorpresa {
+            background: linear-gradient(95deg, #ff758c, #ff7eb3);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 10px 15px -5px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
+            width: auto;
+            display: inline-block;
+        }
+
+        .btn-sorpresa:active {
+            transform: scale(0.96);
+        }
+
+        /* Modal de sorpresa */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 90%;
+            width: 400px;
+            padding: 30px 20px;
+            border-radius: 60px;
+            text-align: center;
+            animation: pop 0.4s ease;
+            font-size: 1.5rem;
+            color: #b33b6b;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0;}
+            100% { transform: scale(1); opacity: 1;}
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            background: #ffb6c1;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 18px 40px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .message-card p {
+                font-size: 1rem;
+            }
+            .gallery-item {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            .photo-frame {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #fff1e6;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="hero">
+            <div class="photo-frame">
+                <div class="photo-placeholder" id="fotoPlaceholder">
+                    🎂❤️
+                </div>
+            </div>
+            <h1>¡Feliz Cumpleaños, mi vida!</h1>
+            <div class="sub">10 de junio · El día más especial ✨</div>
+        </div>
+        <div class="message-card">
+            <p>
+                ✨ Mi amor, tú eres la maravilla más grande que la vida me ha regalado.<br>
+                Cada instante contigo es un milagro, una chispa que ilumina mi existencia.<br>
+                Eres <strong>fuerte, dulce, única</strong>, pero sobre todo eres la razón por la que mi corazón late con tanta fuerza. 🌹
+            </p>
+            <p>
+                Tu esencia transforma lo cotidiano en magia, tu risa es mi melodía favorita<br>
+                y tus ojos mi refugio eterno. No hay palabras suficientes para describir<br>
+                lo fascinante que eres, porque simplemente eres incomparable. 💖
+            </p>
+            <p>
+                Que este nuevo año de vida te traiga sueños cumplidos, aventuras hermosas<br>
+                y todo el amor que mereces. Gracias por ser tú, por hacerme tan feliz,<br>
+                por ser mi inspiración y mi universo. 🌷
+            </p>
+            <p>
+                Por muchos años mas juntos.
+            </p>
+            <div class="signature">Con todo mi ser, <br> Ernesto</div>
+        </div>
+
+        <!-- Pequeña galería emotiva  -->
+        <div class="gallery">
+            <div class="gallery-item">❤️</div>
+            <div class="gallery-item">🎂</div>
+            <div class="gallery-item">💐</div>
+            <div class="gallery-item">🎁</div>
+            <div class="gallery-item">✨</div>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn-sorpresa" id="botonSorpresa">🎉 Clic para una sorpresa 🎉</button>
+        </div>
+        <footer>
+            Hecho con mucho 💕 - 10 de Junio
+        </footer>
+    </div>
+
+    <!-- Modal sorpresa -->
+    <div id="modalSorpresa" class="modal">
+        <div class="modal-content">
+            🌟🌟🌟 <br>
+            <span style="font-size: 2.5rem;">🎂💖🥳</span><br>
+            <strong>¡TE AMO!</strong><br>
+            Eres lo mejor que me ha pasado<br>
+            Que este dia este lleno de alegrias infinitas<br>
+            <button class="close-modal">Cerrar🥰</button>
+        </div>
+    </div>
+
+    <script>
+        // CORAZONES FLOTANTES
+        function crearCorazon() {
+            const heartContainer = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💗', '💓', '🌸', '🎈'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+            heart.style.animationDuration = Math.random() * 6 + 4 + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            heartContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Generar corazones cada 500ms
+        setInterval(crearCorazon, 500);
+
+        // Sorpresa con modal
+        const boton = document.getElementById('botonSorpresa');
+        const modal = document.getElementById('modalSorpresa');
+        const closeModalBtn = document.querySelector('.close-modal');
+
+        boton.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Cerrar modal si se hace clic fuera del contenido
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        const items = document.querySelectorAll('.gallery-item');
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.transform = 'scale(1.2) rotate(5deg)';
+                setTimeout(() => {
+                    item.style.transform = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
